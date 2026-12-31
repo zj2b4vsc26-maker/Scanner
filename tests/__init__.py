@@ -1,0 +1,1 @@
+"""Tests für OCR Scanner"""

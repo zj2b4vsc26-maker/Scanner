@@ -1,9 +1,108 @@
-# Scanner
+# OCR Scanner
 
-## About
+Python-Programm zur Verarbeitung und Verwaltung von gescannten Dokumenten (PDFs) mit OCR (Optical Character Recognition).
 
-Add information about the Scanner project here.
+## Features
 
-## Getting Started
+- 📁 **Mehrere Ordner einlesen** — Rekursives Scannen von Dokumenten
+- 🔍 **OCR-Verarbeitung** — Texterkennung in Deutsch und Englisch (Tesseract)
+- 💾 **SQLite-Datenbank** — Speicherung von Metadaten und Volltext
+- 🔎 **Durchsuchbar** — Nach Datum, Firma und Schlagwörtern filtern
+- 💻 **CLI-Interface** — Einfach zu bedienende Kommandozeilen-Oberfläche
 
-Add setup and usage instructions here.
+## Voraussetzungen
+
+- Python 3.8+
+- Tesseract OCR (mit Deutsch- und Englisch-Sprachdaten)
+- Poppler (für PDF-zu-Bild-Konvertierung)
+
+### Installation unter Ubuntu/Debian
+
+```bash
+sudo apt-get install tesseract-ocr tesseract-ocr-deu tesseract-ocr-eng poppler-utils
+```
+
+### Installation unter macOS
+
+```bash
+brew install tesseract tesseract-lang poppler
+```
+
+### Python-Abhängigkeiten
+
+```bash
+pip install -r requirements.txt
+```
+
+## Verwendung
+
+### Dokumente scannen und verarbeiten
+
+```bash
+python main.py scan /pfad/zu/ordner
+```
+
+### Nach Stichworten suchen
+
+```bash
+python main.py search "Rechnung Musterfirma"
+```
+
+### Nach Datum filtern
+
+```bash
+python main.py filter --date 2024-03-15
+```
+
+### Nach Firma filtern
+
+```bash
+python main.py filter --firma "Musterfirma GmbH"
+```
+
+### Alle Dokumente anzeigen
+
+```bash
+python main.py list
+```
+
+### Statistiken anzeigen
+
+```bash
+python main.py stats
+```
+
+## Projektstruktur
+
+```
+scanner/
+├── src/
+│   ├── scanner.py          # Ordner scannen und Dateien finden
+│   ├── ocr_processor.py    # OCR-Verarbeitung (Tesseract)
+│   ├── database.py         # SQLite-Datenbank-Operationen
+│   ├── search.py           # Such- und Filterlogik
+│   └── cli.py              # Command-line Interface
+├── tests/                  # Unit-Tests
+├── main.py                 # Entry Point
+├── requirements.txt        # Python-Abhängigkeiten
+└── README.md               # Diese Datei
+```
+
+## Datenmodell
+
+Die SQLite-Datenbank speichert folgende Informationen pro Dokument:
+
+| Feld | Beschreibung |
+|------|--------------|
+| `id` | Eindeutige ID |
+| `datei_pfad` | Vollständiger Pfad zur Datei |
+| `datei_name` | Dateiname |
+| `upload_datum` | Zeit점 der Verarbeitung |
+| `dokument_datum` | Extrahiertes Dokumentdatum |
+| `firma` | Erkannte Firma/Absender |
+| `volltext` | OCR-Extrahierter Text |
+| `schlagwoerter` | Extrahierte Schlüsselwörter |
+
+## Lizenz
+
+MIT
