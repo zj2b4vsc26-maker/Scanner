@@ -87,6 +87,38 @@ python main.py list
 python main.py stats
 ```
 
+## Tests
+
+Tests werden mit pytest ausgeführt.
+
+### Installation der Test-Abhängigkeiten
+
+```bash
+pip install -r requirements-test.txt
+```
+
+### Tests ausführen
+
+```bash
+# Alle Tests
+pytest
+
+# Mit Coverage Report
+pytest --cov=src --cov-report=html
+
+# Spezifische Test-Datei
+pytest tests/test_scanner.py
+
+# Spezifischer Test
+pytest tests/test_scanner.py::TestScanDirectory::test_scan_finds_pdf_files
+```
+
+### Tests in VS Code
+
+Die Tests können auch direkt in VS Code ausgeführt werden:
+1. Öffne die Test-Ansicht (Flask-Symbol in der Activity Bar)
+2. Klicke auf "Run All Tests" oder einzelne Tests
+
 ## Projektstruktur
 
 ```
