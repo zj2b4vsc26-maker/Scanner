@@ -77,9 +77,8 @@
     "inputs": [
         {
             "id": "directory",
-            "type": "pickString",
-            "description": "Verzeichnis zum Scannen",
-            "options": []
+            "type": "promptString",
+            "description": "Verzeichnis zum Scannen (z.B. /Users/username/Documents)"
         },
         {
             "id": "query",
