@@ -36,6 +36,21 @@ pip install -r requirements.txt
 
 ## Verwendung
 
+### In VS Code (empfohlen)
+
+Öffne das Repository in VS Code und drücke `F5` zum Debuggen. siehe [VS_CODE.md](VS_CODE.md) für Details.
+
+Verfügbare Debug-Konfigurationen:
+- Scan Directory
+- Search
+- List All
+- Stats
+- Filter (Date/Firma)
+
+### CLI
+
+Alternativ kannst du die CLI direkt verwenden:
+
 ### Dokumente scannen und verarbeiten
 
 ```bash

@@ -1,0 +1,69 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "OCR Scanner: Scan",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "main.py",
+                "scan",
+                "${input:directory}"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "OCR Scanner: Search",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "main.py",
+                "search",
+                "${input:query}"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "OCR Scanner: List",
+            "type": "shell",
+            "command": "python",
+            "args": ["main.py", "list"],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "OCR Scanner: Stats",
+            "type": "shell",
+            "command": "python",
+            "args": ["main.py", "stats"],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        }
+    ],
+    "inputs": [
+        {
+            "id": "directory",
+            "type": "promptString",
+            "description": "Verzeichnis zum Scannen"
+        },
+        {
+            "id": "query",
+            "type": "promptString",
+            "description": "Suchbegriff"
+        }
+    ]
+}

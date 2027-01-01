@@ -1,0 +1,100 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "OCR Scanner: Scan Directory",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/main.py",
+            "console": "integratedTerminal",
+            "args": [
+                "scan",
+                "${input:directory}"
+            ],
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "OCR Scanner: Search",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/main.py",
+            "console": "integratedTerminal",
+            "args": [
+                "search",
+                "${input:query}"
+            ],
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "OCR Scanner: List All",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/main.py",
+            "console": "integratedTerminal",
+            "args": [
+                "list"
+            ],
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "OCR Scanner: Stats",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/main.py",
+            "console": "integratedTerminal",
+            "args": [
+                "stats"
+            ],
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "OCR Scanner: Filter by Date",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/main.py",
+            "console": "integratedTerminal",
+            "args": [
+                "filter",
+                "--date",
+                "${input:date}"
+            ],
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "OCR Scanner: Filter by Firma",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/main.py",
+            "console": "integratedTerminal",
+            "args": [
+                "filter",
+                "--firma",
+                "${input:firma}"
+            ],
+            "cwd": "${workspaceFolder}"
+        }
+    ],
+    "inputs": [
+        {
+            "id": "directory",
+            "type": "pickString",
+            "description": "Verzeichnis zum Scannen",
+            "options": []
+        },
+        {
+            "id": "query",
+            "type": "promptString",
+            "description": "Suchbegriff"
+        },
+        {
+            "id": "date",
+            "type": "promptString",
+            "description": "Datum (YYYY-MM-DD)"
+        },
+        {
+            "id": "firma",
+            "type": "promptString",
+            "description": "Firmenname"
+        }
+    ]
+}
