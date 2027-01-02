@@ -76,18 +76,15 @@ class DocumentSearch:
         for pattern in date_patterns:
             match = re.search(pattern, text, re.IGNORECASE)
             if match:
-                if 'T' in pattern or '-' in pattern and len(match.groups()) == 3:
-                    # YYYY-MM-DD Format
-                    if len(match.group(1)) == 4:
-                        return f"{match.group(1)}-{match.group(2)}-{match.group(3)}"
-                    else:
-                        # DD.MM.YYYY Format
-                        day, month, year = match.groups()
-                        return f"{year}-{month.zfill(2)}-{day.zfill(2)}"
-                elif len(match.groups()) == 3 and match.group(2) in month_map:
-                    # DD. Month YYYY Format
-                    day, month_name, year = match.groups()
-                    month = month_map[month_name]
+                if len(match.group(1)) == 4:
+                    year, month, day = match.groups()
+                    return f"{year}-{month}-{day}"
+                if match.group(2).isdigit():
+                    day, month, year = match.groups()
+                    return f"{year}-{month.zfill(2)}-{day.zfill(2)}"
+                month = month_map.get(match.group(2).capitalize())
+                if month:
+                    day, _, year = match.groups()
                     return f"{year}-{month}-{day.zfill(2)}"
 
         return None
@@ -105,7 +102,7 @@ class DocumentSearch:
         # heuristische Muster für Firmennamen
         firma_patterns = [
             r'\b([A-Z][a-zäöü]+\s+(?:GmbH|AG|KG|GbR|UG|e\.V\.|Inc|Ltd|LLC))\b',
-            r'\b(Firma|Unternehmen| Unternehmen:)\s+([A-Z][a-zäöü]+(?:\s+[A-Z][a-zäöü]+)*)\b',
+            r'\b(Firma|Unternehmen)\s*:?\s+([A-Z][a-zäöü]+(?:\s+[A-Z][a-zäöü]+)*)\b',
         ]
 
         for pattern in firma_patterns:
