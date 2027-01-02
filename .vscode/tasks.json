@@ -43,6 +43,17 @@
             }
         },
         {
+            "label": "OCR Scanner: Full Info",
+            "type": "shell",
+            "command": "python",
+            "args": ["main.py", "full-info"],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
             "label": "OCR Scanner: Stats",
             "type": "shell",
             "command": "python",

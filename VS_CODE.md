@@ -32,6 +32,7 @@ Drücke `F5` oder gehe zu `Run and Debug` (Linke Seitenleiste) und wähle eine d
 - **Scan Directory** — Ordner mit Dokumenten scannen
 - **Search** — Nach Stichworten suchen
 - **List All** — Alle Dokumente anzeigen
+- **Full Info** — Alle Informationen aller Dokumente einschließlich Schlagwörter als strukturiertes JSON
 - **Stats** — Statistiken anzeigen
 - **Filter by Date** — Nach Datum filtern
 - **Filter by Firma** — Nach Firma filtern
@@ -55,6 +56,9 @@ python main.py search "Rechnung"
 
 # Liste
 python main.py list
+
+# Vollständige Informationen aller Dokumente
+python main.py full-info
 
 # Statistiken
 python main.py stats

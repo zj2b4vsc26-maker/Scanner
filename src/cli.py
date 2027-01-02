@@ -1,4 +1,6 @@
 """CLI-Modul: Command-line Interface für OCR Scanner"""
+import json
+
 import click
 from pathlib import Path
 
@@ -110,9 +112,9 @@ def filter(ctx, date, firma):
         click.echo(f"  📄 {doc['datei_name']}")
 
 
-@cli.command()
+@cli.command('list')
 @click.pass_context
-def list(ctx):
+def list_documents(ctx):
     """Liste alle Dokumente"""
     documents = ctx.obj['db'].get_all_documents()
 
@@ -128,6 +130,31 @@ def list(ctx):
         if doc['dokument_datum']:
             click.echo(f"   Datum: {doc['dokument_datum']}")
         click.echo()
+
+
+def _full_info_document(document):
+    result = dict(document)
+    keywords = result.get('schlagwoerter')
+    if isinstance(keywords, str):
+        try:
+            keywords = json.loads(keywords)
+        except json.JSONDecodeError:
+            pass
+    if keywords is None:
+        keywords = []
+    elif not isinstance(keywords, list):
+        keywords = [keywords]
+    result['schlagwoerter'] = keywords
+    return result
+
+
+@cli.command('full-info')
+@click.pass_context
+def full_info(ctx):
+    """Gibt alle Informationen zu allen Dokumenten strukturiert aus"""
+    documents = ctx.obj['db'].get_all_documents()
+    full_documents = [_full_info_document(document) for document in documents]
+    click.echo(json.dumps(full_documents, ensure_ascii=False, indent=2, default=str))
 
 
 @cli.command()

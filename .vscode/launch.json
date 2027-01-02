@@ -37,6 +37,17 @@
             "cwd": "${workspaceFolder}"
         },
         {
+            "name": "OCR Scanner: Full Info",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/main.py",
+            "console": "integratedTerminal",
+            "args": [
+                "full-info"
+            ],
+            "cwd": "${workspaceFolder}"
+        },
+        {
             "name": "OCR Scanner: Stats",
             "type": "debugpy",
             "request": "launch",

@@ -44,6 +44,7 @@ Verfügbare Debug-Konfigurationen:
 - Scan Directory
 - Search
 - List All
+- Full Info — Alle Dokumentinformationen einschließlich Schlagwörter als JSON
 - Stats
 - Filter (Date/Firma)
 
@@ -80,6 +81,14 @@ python main.py filter --firma "Musterfirma GmbH"
 ```bash
 python main.py list
 ```
+
+### Vollständige Informationen aller Dokumente
+
+```bash
+python main.py full-info
+```
+
+Die Ausgabe ist ein JSON-Array. Jedes Dokument enthält alle gespeicherten Felder; `schlagwoerter` wird als Liste ausgegeben.
 
 ### Statistiken anzeigen
 
