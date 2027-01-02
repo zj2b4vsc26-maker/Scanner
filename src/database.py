@@ -93,6 +93,21 @@ class DocumentDatabase:
 
         return [dict(row) for row in rows]
 
+    def get_existing_file_paths(self) -> set:
+        """Gibt alle bereits verarbeiteten Datei-Pfade zurück"""
+        conn = sqlite3.connect(self.db_path)
+        cursor = conn.cursor()
+
+        cursor.execute("SELECT datei_pfad FROM documents")
+        rows = cursor.fetchall()
+        conn.close()
+
+        return {row[0] for row in rows}
+
+    def document_exists(self, file_path: Path) -> bool:
+        """Prüft ob ein Dokument bereits in der Datenbank ist"""
+        return str(file_path) in self.get_existing_file_paths()
+
     def search_documents(self, query: str) -> List[Dict[str, Any]]:
         """
         Durchsucht Dokumente nach Stichworten im Volltext.

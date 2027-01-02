@@ -23,8 +23,9 @@ def cli(ctx, db):
 @cli.command()
 @click.argument('directory', type=click.Path(exists=True))
 @click.option('--languages', default='deu+eng', help='OCR-Sprachen (z.B. deu+eng)')
+@click.option('--force', is_flag=True, help='Verarbeite auch bereits bekannte Dateien erneut')
 @click.pass_context
-def scan(ctx, directory, languages):
+def scan(ctx, directory, languages, force):
     """Scanne ein Verzeichnis und verarbeite Dokumente mit OCR"""
     click.echo(f"Scanne Verzeichnis: {directory}")
 
@@ -35,6 +36,23 @@ def scan(ctx, directory, languages):
     if not documents:
         click.echo("Keine Dokumente gefunden.")
         return
+
+    # Bereits verarbeitete Dateien filtern (außer bei --force)
+    if not force:
+        existing_paths = ctx.obj['db'].get_existing_file_paths()
+        new_documents = [doc for doc in documents if str(doc) not in existing_paths]
+        skipped = len(documents) - len(new_documents)
+
+        if skipped > 0:
+            click.echo(f"Überspringe {skipped} bereits verarbeitete Dateien (nutze --force zum erneuten Verarbeiten)")
+
+        documents = new_documents
+
+    if not documents:
+        click.echo("Keine neuen Dokumente zum Verarbeiten.")
+        return
+
+    click.echo(f"Zu verarbeiten: {len(documents)} neue Dokumente")
 
     # OCR-Prozessor initialisieren
     ocr = OCRProcessor(languages=languages)

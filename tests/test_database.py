@@ -169,3 +169,37 @@ class TestDocumentDatabase:
         assert stats['total_documents'] == 3
         assert stats['unique_firms'] == 2  # Firma A und Firma B
         assert stats['documents_with_date'] == 2
+
+    def test_get_existing_file_paths_empty(self, temp_db):
+        """Testet get_existing_file_paths einer leeren Datenbank"""
+        paths = temp_db.get_existing_file_paths()
+        assert paths == set()
+
+    def test_get_existing_file_paths_with_data(self, temp_db):
+        """Testet get_existing_file_paths mit Daten"""
+        temp_db.add_document(
+            file_path=Path("/test/doc1.pdf"),
+            volltext="Test"
+        )
+        temp_db.add_document(
+            file_path=Path("/test/doc2.pdf"),
+            volltext="Test"
+        )
+
+        paths = temp_db.get_existing_file_paths()
+        assert len(paths) == 2
+        assert "/test/doc1.pdf" in paths
+        assert "/test/doc2.pdf" in paths
+
+    def test_document_exists(self, temp_db):
+        """Testet document_exists Methode"""
+        test_path = Path("/test/doc1.pdf")
+
+        # Noch nicht vorhanden
+        assert not temp_db.document_exists(test_path)
+
+        # Hinzufügen
+        temp_db.add_document(file_path=test_path, volltext="Test")
+
+        # Jetzt vorhanden
+        assert temp_db.document_exists(test_path)
